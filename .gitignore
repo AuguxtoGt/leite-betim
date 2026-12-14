@@ -6,4 +6,5 @@ docs/
 .env
 .env.*
 !.env.example
-.vercel
+v3/
+v4/

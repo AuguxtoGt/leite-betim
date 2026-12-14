@@ -1,48 +1,21 @@
 # Projeto Entendimento: Leite Betim (Laticínios Betim)
 
 ## 1. Visão Geral
-Site institucional e catálogo comercial multi-páginas desenvolvido para a **Usina de Beneficiamento Laticínios Betim Ltda (Leite Betim)**, tradicional indústria de laticínios fundada em **1992** na Fazenda Morada do Sol em Betim/MG (Registro **IMA 3926**, CNPJ `02.257.956/0001-07`).
+Site institucional e vitrine interativa multi-páginas desenvolvido em modo **site modelo demonstrativo (ainda não oficial)** para a **Usina de Beneficiamento Laticínios Betim Ltda (Leite Betim)**, tradicional indústria mineira de laticínios fundada em **1992** na Fazenda Morada do Sol em Betim/MG (Registro estadual **IMA 3926**).
 
-O projeto foi originado via clonagem limpa da base arquitetural de `abx-embalagens` e redesenhado por completo com novas seções, mosaico Bento, catálogo interativo com busca e quatro rotas limpas, utilizando as 33 imagens reais, textos históricos, receitas e linhas de produtos extraídos de `https://www.leitebetim.com.br/`.
+Todas as 6 páginas exibem faixa de aviso clara no topo e no rodapé informando tratar-se de um modelo demonstrativo ainda não oficial, sem WhatsApp, telefone, e-mail ou CNPJ (mantendo apenas o endereço oficial da usina na página `/onde-encontrar/`).
 
-## 2. Público-Alvo e Produto
-- ** Atacado, Varejo Alimentar e Food Service (B2B):** Supermercados, padarias, confeitarias, mercearias, empórios, açougues, casas de carnes, pizzarias e indústrias de alimentos em Betim e toda a Grande BH.
-- **Consumidor Final (B2C):** Famílias da Região Metropolitana de Belo Horizonte que buscam laticínios frescos, receitas caseiras e pontos de venda próximos.
-- **Portfólio Principal:**
-  - **Leites Pasteurizados:** Integral 1L, Desnatado 1L e Integral 200ml.
-  - **Manteigas e Requeijão:** Manteiga de Primeira Qualidade (200g e 500g) e Requeijão Cremoso (copo 200g, balde e barra).
-  - **Queijos Mineiros:** Queijo Muçarela em barra/peça, além de Minas Padrão, Muçarela bolinha, trança, nozinho e palito (simples e temperados), Queijo Coalho, Queijo Frescal e Ricota Fresca.
-  - **Bebidas Lácteas Fermentadas Do Pomar:** Sabores Morango, Coco, Frutas Vermelhas e Salada de Frutas em sachês de 150g e pacotes familiares de 900g.
-  - **Uso Industrial:** Creme de Leite Cru Refrigerado em embalagem de 10kg e barras de doce de leite puro e com coco.
+## 2. Páginas e Arquitetura (URLs Limpas)
+- **`/` (`index.html`, `home.css`, `home.js`):** Home Principal em produção: nome gigante `LEITE BETIM`, troca de 3 clássicos (2,6s automático / 7s após clique), viagem do produto na rolagem (desktop e mobile fluido sem cobrir texto), multiplicação em voo nos 6 cartões da linha (animação uniforme no mobile), "Monte sua mesa mineira", cena presa de credenciais, fecho compacto e arte 3D com leite fresco e leite de morango escorrendo no rodapé (`img/leite-betim-3d-rodape.webp`).
+- **`/produtos/` (`produtos/index.html`, `internas.css`, `internas.js`):** Catálogo completo dos 16 SKUs reais com fundo branco uniforme, busca em tempo real, filtros por categoria (suportando `?categoria=...`), ficha técnica em modal e vitrine complementar da queijaria mineira.
+- **`/receitas/` (`receitas/index.html`, `internas.css`, `internas.js`):** Quatro receitas oficiais completas (Canjica com doce de leite e amendoim, Pudim de leite condensado com queijo, Leite condensado caseiro e Iogurte caseiro) com checklist interativo e contador de ingredientes separados.
+- **`/onde-encontrar/` (`onde-encontrar/index.html`, `internas.css`, `internas.js`):** Segmentos parceiros atendidos, lista de cidades da Grande BH, cartão da usina com endereço oficial (`Rua João de Deus Fiúza de Moura, nº 35, Bairro Morada do Trevo, Betim/MG, CEP 32600-800`), horário administrativo e mapa interativo integrado.
+- **Modelos alternativos locais (`/v3/` e `/v4/` — ocultos no `.gitignore` e `.vercelignore`):** Mantidos salvos localmente apenas para referência e eventual apresentação ao cliente, fora do repositório Git e fora do deploy em produção.
 
-## 3. Modelo Comercial e Conversão
-Não há checkout online nem tabela pública fixa de preços. Toda conversão comercial (cadastro de revendedores por CNPJ, cotação de lotes para varejo/indústria e localização de pontos de venda ou SAC) é direcionada de forma estruturada para o **WhatsApp**.
+## 3. Performance, SEO e AEO/GEO
+- **Performance 60fps:** Loop único de scroll em `requestAnimationFrame` com coordenadas em cache (zero `getBoundingClientRect()` em scroll), pausa de animações do topo quando offscreen, sem `filter: blur()` em flutuantes, sem `backdrop-filter: blur()` no menu fixo, `translate3d`, `width`/`height` explícitos, `decoding="async"`, `fetchpriority="high"` nas imagens principais e `loading="lazy"` abaixo da dobra.
+- **SEO e AEO/GEO:** `<link rel="canonical">`, OpenGraph e Twitter Cards exclusivos por página e JSON-LD estruturado (`Organization`, `ItemList`, `Recipe`) com dados 100% reais.
+- **Ativos:** 18 recortes WebP transparentes em `img/`, fotos oficiais em `assets/produtos/` e `assets/receitas/`, e logo oficial em `assets/brand/logo.png`.
 
-- **Configuração atual de demonstração:** Os botões, modais de produto e formulário apontam temporariamente para o WhatsApp de demonstração `5531983202969` (`(31) 98320-2969`), evitando acionamento acidental do canal real durante a apresentação comercial.
-
-## 4. Como Funciona o Fluxo do Usuário
-1. O visitante acessa a Home (`/`), conhece a tradição desde 1992 e navega pelo mosaico e pela vitrine rápida filtrável por linha.
-2. Ao clicar em qualquer produto (na Home ou em `/produtos/`), abre-se um modal com foto de estúdio, peso, temperatura de conservação (`1°C a 10°C`), indicação de público e botão direto para cotar aquele SKU específico no WhatsApp.
-3. Lojistas e compradores industriais encontram a seção dedicada de Food Service e Indústria e preenchem o formulário segmentado na aba **Quero Revender / Atacado**, que formata automaticamente os dados da empresa para o WhatsApp.
-4. Consumidores podem explorar o caderno completo em `/receitas/` (com lista interativa de ingredientes marcáveis) ou consultar canais e rotas da Grande BH em `/onde-encontrar/`.
-
-## 5. Funcionalidades e Páginas (URLs Limpas)
-- **`/` (`index.html`):** Header frosted glass, Hero em mosaico Bento, faixa de credenciais (`1992`, `IMA 3926`, `+25 Itens`, `Grande BH`), vitrine filtrável de destaques, coleções Do Pomar e Queijaria, seção escura Food Service/Indústria, linha do tempo histórica com galeria da fazenda/usina, prévia de receitas e central de atendimento em duas abas.
-- **`/produtos/` (`produtos/index.html`):** Catálogo completo dos 16 itens fotografados com busca em tempo real, filtro por categoria (suportando query string `?categoria=...`), modal técnico por SKU e vitrine complementar de queijaria e doces sob consulta.
-- **`/receitas/` (`receitas/index.html`):** Quatro receitas oficiais completas (Canjica com doce de leite e amendoim, Pudim de leite condensado com queijo, Leite condensado caseiro e Iogurte caseiro), com checklist interativo de ingredientes e harmonização com produtos Leite Betim.
-- **`/onde-encontrar/` (`onde-encontrar/index.html`):** Segmentos parceiros atendidos, nuvem de municípios da Grande BH cobertos pela logística refrigerada e cartão da unidade fabril (`Rua João de Deus Fiúza de Moura, nº 35, Morada do Trevo, Betim/MG`) com mapa interativo integrado.
-
-## 6. Arquitetura e Tech Stack
-- **Stack:** HTML5 semântico + CSS3 modular (`styles.css`) + JavaScript Vanilla (`script.js`), zero dependências externas de runtime.
-- **Tipografia:** Família única sem serifa `Outfit` (pesos 300 a 700 via Google Fonts).
-- **SEO e Social:** Títulos, descrições e metadados OpenGraph/Twitter exclusivos em cada uma das quatro páginas.
-- **Servidor Local:** `python3 -m http.server 3097` configurado em `package.json`.
-
-## 7. Últimas Atualizações
-- **06/11/2026:** Clonagem limpa a partir da estrutura base de `abx-embalagens`, download integral dos 33 ativos oficiais do Leite Betim, criação da identidade visual láctea inspirada no sistema editorial Apple (`DESIGN.md`), construção das 4 rotas limpas e configuração do número de demonstração no WhatsApp.
-
-## 8. Pendências do Clone
-- [ ] **Trocar contatos de demonstração pelos oficiais após fechamento com o cliente:** alterar `WHATSAPP_NUMBER` em `script.js` de `5531983202969` para o WhatsApp oficial do Leite Betim `5531983072596` (`(31) 98307-2596`), e exibir se desejado o telefone fixo `(31) 3532-9159` e e-mail `sac@leitebetim.com.br`.
-- [ ] **Preencher variáveis em `.env.local`** caso futuramente o projeto receba integrações de formulário backend ou analytics.
-- [ ] **Criar repositório GitHub próprio:** inicializar Git (`git init`), conectar ao novo repositório remoto exclusivo do projeto `leite-betim` e realizar o primeiro commit/deploy na Vercel.
-
+## 4. Últimas Atualizações
+- **14/12/2026:** Otimização geral de performance (60fps), SEO e AEO/GEO; inclusão de faixa fixa de aviso de site modelo em todas as páginas; limpeza do rodapé; correção de mobile na Home (palavra `LEITE BETIM` 100% legível, viagem suave do produto e animação uniforme em todos os cartões); remoção total de fontes vazadas, números de cards e seção "par guardado" em `/v3/` com seções limitadas a `<= 100svh`; criação do Modelo 3 (`/v4/`) sem voo da Hero; e redesign completo das 3 páginas internas (`/produtos/`, `/receitas/`, `/onde-encontrar/`) no mesmo sistema visual.

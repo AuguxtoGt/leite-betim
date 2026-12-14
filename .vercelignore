@@ -1,0 +1,10 @@
+.DS_Store
+._*
+node_modules/
+.git/
+.env
+.env.*
+v3/
+v4/
+DESIGN.md
+projeto-entendimento.md
